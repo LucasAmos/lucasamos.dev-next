@@ -15497,6 +15497,7 @@ __metadata:
     "@fortawesome/react-fontawesome": "npm:^3.5.0"
     "@lucasamos/sanity-studio": "npm:^1.27.13"
     "@portabletext/react": "npm:^8.0.1"
+    "@sanity/client": "npm:^8.17.0"
     "@sanity/image-url": "npm:^2.2.0"
     "@sentry/nextjs": "npm:^11.17.0"
     "@tailwindcss/postcss": "npm:^4.3.5"
