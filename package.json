@@ -52,6 +52,7 @@
   },
   "devDependencies": {
     "@aws-sdk/types": "^3.975.1",
+    "@sanity/client": "^8.17.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
