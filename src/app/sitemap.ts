@@ -3,11 +3,12 @@ import { Sanity } from "../sanity/client";
 import { getSortedPostsData } from "../lib/posts";
 import { generateYears } from "../utils/years";
 
-export const revalidate = 3600;
-
 const client = new Sanity();
 
-const baseUrl = process.env.VERCEL ? "https://www.lucasamos.dev" : "http://localhost:3000";
+const baseUrl =
+  process.env.VERCEL_ENV === "production"
+    ? "https://www.lucasamos.dev"
+    : `https://${process.env.VERCEL_URL}`;
 
 const bookyears = generateYears(2018).map((year) => {
   return {
