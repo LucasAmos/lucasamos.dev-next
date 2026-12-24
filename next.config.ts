@@ -1,5 +1,7 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 const config = {
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io", port: "", pathname: "/images/**" }
