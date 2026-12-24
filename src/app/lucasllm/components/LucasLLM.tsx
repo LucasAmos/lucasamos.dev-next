@@ -99,6 +99,8 @@ function LucasLLM(): ReactNode {
     }
     try {
       setLoading(true);
+      setQuestion("");
+
       setConversation((previous) => [...previous, { role: "user", text: prompt }]);
 
       const reader = await initiateConversation(prompt, token, messages);
@@ -123,7 +125,6 @@ function LucasLLM(): ReactNode {
         ]);
       }
       addMessage("assistant", accumulatedAnswer);
-      setQuestion("");
     } catch {
       setError("Sorry, that's an error!");
     } finally {
