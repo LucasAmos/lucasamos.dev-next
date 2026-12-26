@@ -16,6 +16,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner, faLock, faUnlock, faEllipsis } from "@fortawesome/free-solid-svg-icons";
 import { initiateConversation } from "../utils";
 import { TokenModal } from "./TokenModal";
+import { HttpError } from "@/lib/HttpError";
 
 const AUTH_MESSAGE = "You must be authorized to talk to LucasLLM!";
 
@@ -125,8 +126,13 @@ function LucasLLM(): ReactNode {
         ]);
       }
       addMessage("assistant", accumulatedAnswer);
-    } catch {
-      setError("Sorry, that's an error!");
+    } catch (e) {
+      const error = e as HttpError;
+      if (error.status === 401) {
+        setError(AUTH_MESSAGE);
+      } else {
+        setError("Sorry, that's an error!");
+      }
     } finally {
       setLoading(false);
     }
@@ -173,13 +179,14 @@ function LucasLLM(): ReactNode {
             ref={answerRef}
             className="p-3 gap-2 flex flex-col min-h-0 flex-1 overflow-y-auto mt-4 border-t-purple/80 rounded-xl border-2"
           >
-            {error && <div className={"text-red-600"}>{error} </div>}
             {conversation &&
               conversation.map((turn, index) => {
                 if (turn.role === "assistant") return <Answer key={index} text={turn.text} />;
                 else if (turn.role === "user") return <Question key={index} text={turn.text} />;
                 return null;
               })}
+            {error && <div className={"text-red-600"}>{error} </div>}
+
             {loading && (
               <FontAwesomeIcon
                 icon={faEllipsis}

@@ -1,3 +1,5 @@
+import { HttpError } from "@/lib/HttpError";
+
 export async function initiateConversation(
   prompt: string,
   token: string,
@@ -16,13 +18,13 @@ export async function initiateConversation(
   );
 
   if (response.status === 403) {
-    throw new Error("Unauthorized");
+    throw new HttpError("Unauthorized", 401);
   }
   if (!response.ok) {
-    throw new Error("The request did not succeed!");
+    throw new HttpError("The request did not succeed!", 500);
   }
   if (!response.body) {
-    throw new Error("An invalid response was returned!");
+    throw new HttpError("An invalid response was returned!", 500);
   }
   return response.body.getReader();
 }
